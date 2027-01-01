@@ -1,6 +1,8 @@
 import { Text, View, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
 import { Calendar } from 'react-native-calendars';
 import { useState } from 'react';
+import { formatMonthYear } from '../../utils/formatDate';
+import { colors, spacing, radii, typography, shadows } from '../../constants/theme';
 
 export default function CalendarScreen() {
   const [currentMonth, setCurrentMonth] = useState(new Date().toISOString().split('T')[0]);
@@ -11,25 +13,15 @@ export default function CalendarScreen() {
 
   const moveMonth = (direction) => {
     const date = new Date(currentMonth);
-    if (direction === 'prev') {
-      date.setMonth(date.getMonth() - 1);
-    } else {
-      date.setMonth(date.getMonth() + 1);
-    }
+    date.setMonth(date.getMonth() + (direction === 'prev' ? -1 : 1));
     setCurrentMonth(date.toISOString().split('T')[0]);
-  };
-
-  const formatMonthYear = (dateString) => {
-    const date = new Date(dateString);
-    const options = { month: 'long', year: 'numeric' };
-    return date.toLocaleDateString('en-US', options);
   };
 
   return (
     <View style={styles.container}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.header}>
-          <Text style={styles.title}>Calendar</Text>
+          <Text style={typography.title}>Calendar</Text>
           <Text style={styles.subtitle}>Plan your outfits</Text>
         </View>
 
@@ -43,20 +35,20 @@ export default function CalendarScreen() {
               <Text style={styles.arrow}>›</Text>
             </TouchableOpacity>
           </View>
-          
+
           <Text style={styles.tapInstruction}>Tap a day to add a look</Text>
 
           <Calendar
             current={currentMonth}
             markedDates={{}}
             theme={{
-              calendarBackground: '#ffffff',
-              textSectionTitleColor: '#6b7280',
-              selectedDayBackgroundColor: '#c026d3',
-              selectedDayTextColor: '#ffffff',
-              todayTextColor: '#c026d3',
-              dayTextColor: '#1f2937',
-              textDisabledColor: '#d1d5db',
+              calendarBackground: colors.surface,
+              textSectionTitleColor: colors.text.secondary,
+              selectedDayBackgroundColor: colors.accent,
+              selectedDayTextColor: colors.text.inverse,
+              todayTextColor: colors.accent,
+              dayTextColor: colors.text.primary,
+              textDisabledColor: colors.text.muted,
               textDayFontSize: 16,
               textDayHeaderFontSize: 14,
             }}
@@ -78,64 +70,53 @@ export default function CalendarScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-        backgroundColor: '#fdf2f8',
-
-    },
+    backgroundColor: colors.background,
+  },
   scrollView: {
     flex: 1,
   },
   header: {
-    paddingHorizontal: 24,
+    paddingHorizontal: spacing.xxl,
     paddingTop: 40,
-    paddingBottom: 20,
-  },
-  title: {
-    fontSize: 38,
-    fontWeight: 'bold',
-    color: '#a855f7',
-    marginBottom: 2,
+    paddingBottom: spacing.xl,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6b7280',
+    color: colors.text.secondary,
   },
   calendarContainer: {
-    margin: 20,
-    backgroundColor: '#ffffff',
-    borderRadius: 24,
-    padding: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    margin: spacing.xl,
+    backgroundColor: colors.surface,
+    borderRadius: radii.xl + 4,
+    padding: spacing.xl,
+    ...shadows.card,
   },
   customHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   arrowButton: {
-    padding: 10,
+    padding: spacing.md,
   },
   arrow: {
     fontSize: 32,
-    color: '#c026d3',
+    color: colors.accent,
     fontWeight: 'bold',
   },
   monthText: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: colors.text.primary,
   },
   tapInstruction: {
     fontSize: 15,
-    color: '#6b7280',
+    color: colors.text.secondary,
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: spacing.xl,
   },
   calendar: {
-    borderRadius: 16,
+    borderRadius: radii.lg,
   },
 });

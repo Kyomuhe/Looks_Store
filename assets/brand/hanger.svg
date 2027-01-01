@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="165" viewBox="0 0 300 165">
+  <defs>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="280" y2="150">
+      <stop offset="0" stop-color="#ec4899" />
+      <stop offset="1" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <path d="M136 26 a14 14 0 1 1 20 12.6 c-4 2 -6 4.5 -6 9 V62 M150 62 L30 121 C17 128 20 140 34 140 H266 M150 62 L270 121 C283 128 280 140 266 140" fill="none" stroke="url(#wire)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

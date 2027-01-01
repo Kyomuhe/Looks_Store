@@ -1,5 +1,10 @@
 import { Stack } from "expo-router";
+import { LooksProvider } from "../hooks/useLooksStore";
 
 export default function RootLayout() {
-  return <Stack screenOptions={{headerShown:false}} />;
+  return (
+    <LooksProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </LooksProvider>
+  );
 }
